@@ -32,6 +32,14 @@ hl.window_rule({
     workspace = "5",
 })
 
+hl.window_rule({
+    name = "pwvucontrol-float",
+    match = { class = "^(com\\.saivert\\.pwvucontrol)$" },
+    float = true,
+    size = "750 500",
+    center = false,
+})
+
 -- Bind workspaces to a monitor
 hl.workspace_rule({ workspace = "1", monitor = "eDP-1" })
 hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1" })
@@ -92,7 +100,7 @@ hl.monitor({
 -------------------
 ---- MY PROGRAMS ----
 -------------------
-local terminal = "ghostty"
+local terminal = "alacritty"
 local fileManager = "thunar"
 local menu = "rofi -show drun"
 
@@ -116,13 +124,13 @@ hl.env("NVD_BACKEND", "direct")
 ---------------------
 hl.config({
     general = {
-        gaps_in = 3,
-        gaps_out = 3,
+        gaps_in = 4,
+        gaps_out = 2,
         border_size = 1,
 
         col = {
-            active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            inactive_border = "rgba(595959aa)",
+          active_border   = { colors = { "rgba(8fbcbbff)", "rgba(4c566aee)" }, angle = 45 },
+          inactive_border = "rgba(3b4252aa)",
         },
 
         resize_on_border = false,
@@ -160,6 +168,13 @@ hl.config({
     render = {
         direct_scanout = 0,
     },
+})
+
+hl.layer_rule({
+    name = "waybar-blur",
+    match = { namespace = "^waybar$" },
+    blur = true,
+    ignore_alpha = 0.2,
 })
 
 -- Default curves
@@ -223,7 +238,7 @@ hl.config({
 
 hl.device({
     name = "epic-mouse-v1",
-    sensitivity = -0.5,
+    sensitivity = -0.3,
 })
 
 ---------------------
@@ -238,7 +253,6 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + I", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + S", hl.dsp.layout("togglesplit"))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd('ghostty -e "/home/skar/termdo/build/termdo-0.0.1-bin"'))
 -- hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(
     mainMod .. " + V",
@@ -252,7 +266,7 @@ hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(
     mainMod .. " + F10",
     hl.dsp.exec_cmd(
-        'grim -g "$(slurp)" - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot-$(date +%F_%T).png | /usr/bin/notify-send "Screenshot" "Screenshot Saved" -t 1000'
+        [[bash -lc 'file="$HOME/Pictures/Screenshots/Screenshot-$(date +%F_%T).png" && grim -g "$(slurp)" - | tee "$file" | wl-copy --type image/png && notify-send "Screenshot" "Screenshot Saved" -t 1000']]
     )
 )
 
@@ -285,6 +299,7 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Multimedia keys
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
