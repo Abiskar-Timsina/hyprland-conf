@@ -113,6 +113,7 @@ hl.env("XDG_MENU_PREFIX", "arch-")
 hl.env("GTK_THEME", "adw-gtk3-dark")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Classic")
+hl.env("FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0")
 
 -- NVIDIA Wayland & Hardware Video Acceleration stability
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
